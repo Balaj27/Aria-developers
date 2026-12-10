@@ -75,10 +75,47 @@ const siteStyles = `<style>
   .aria-footer-contact { min-width: 0; }
   .aria-footer-copyright { margin: 0; color: #172440; font: 400 12px/1.5 Geist, Arial, sans-serif; }
   @media (max-width: 600px) {
-    .aria-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .framer-8RQ7x footer[data-framer-name="Footer"] {
+      padding: 36px 20px 24px;
+      background: linear-gradient(160deg, #10295b, #244d8b);
+    }
+    footer .framer-ae9t6x { gap: 28px !important; }
+    .aria-footer-grid { grid-template-columns: minmax(76px, .65fr) minmax(0, 1.6fr); gap: 20px 16px; }
+    .aria-footer-mark { grid-column: 1 / -1; }
+    .aria-footer-mark img { width: 44px; height: 44px; }
+    .aria-footer-links { gap: 9px; }
+    .aria-footer-contact .aria-contact-group { font-size: 13px; }
+    .aria-footer-contact .aria-contact-label { font-size: 10px; }
+    footer[data-framer-name="Footer"] [data-framer-name="Wordmark"] { display: none; }
+    .aria-footer-copyright { color: #e5edfb; }
   }
-  nav .aria-contact-directory { font-size: 12px; gap: 8px; color: inherit; }
-  nav .framer-15kws6b { gap: 14px; }
+  @media (max-width: 809.98px) {
+    nav.framer-1OyF8 { max-width: 100vw !important; }
+    nav.framer-1OyF8[data-framer-name="Phone Open"] {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100dvh !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      background: #111;
+    }
+    nav.framer-1OyF8 .framer-1xmnlnl {
+      flex: 1 0 auto !important;
+      height: auto !important;
+      padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    }
+    nav.framer-1OyF8 .framer-18i9vge { padding-top: 14px !important; }
+    nav.framer-1OyF8 .framer-1od09uq { padding-top: 20px !important; gap: 14px !important; }
+    nav.framer-1OyF8 .framer-1xmnlnl a[data-framer-name="Portfolio"] .framer-1pdtxiu { display: none; }
+    section[data-framer-name="Featured Property"] .framer-1v0s5ov,
+    section[data-framer-name="Featured Property"] .framer-1wafl0b { width: 100% !important; min-width: 0; }
+    section[data-framer-name="Featured Property"] .framer-1wafl0b :is(h2, p).framer-text {
+      --framer-font-size: clamp(30px, 9vw, 48px) !important;
+      white-space: normal;
+    }
+  }
   .framer-1oya3us:has(.aria-contact-group) { width: 100%; min-width: 0; }
   .framer-1oya3us .aria-contact-group { width: 100%; }
   .aria-site-form .aria-form-heading {

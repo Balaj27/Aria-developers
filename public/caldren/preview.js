@@ -1,4 +1,12 @@
 (() => {
+  // Let mobile menu links load a fresh page so the open Framer drawer state clears.
+  document.addEventListener("click", event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element && event.target.closest("nav[data-framer-name='Phone Open'] a[href]");
+    if (!link || link.target === "_blank" || new URL(link.href).origin !== window.location.origin) return;
+    event.stopImmediatePropagation();
+  }, true);
+
   document.addEventListener("click", event => {
     if (!(event.target instanceof Element)) return;
     const filter = event.target.closest("[data-portfolio-filter]");
