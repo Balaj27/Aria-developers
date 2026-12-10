@@ -5,7 +5,7 @@ const documents = {
   home: "home.html",
   about: "about.html",
   contact: "contact.html",
-  developments: "developments.html",
+  portfolio: "developments.html",
 };
 
 // Apply these rules before the Framer runtime hydrates the desktop and mobile menus.

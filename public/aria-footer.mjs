@@ -8,7 +8,7 @@ export const footerTop = `
     <div class="aria-footer-links" role="navigation" aria-label="Footer">
       <p>Explore</p>
       <a href="/">Home</a>
-      <a href="/developments">Portfolio</a>
+      <a href="/portfolio">Portfolio</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
     </div>

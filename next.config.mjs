@@ -7,7 +7,8 @@ export default {
   async redirects() {
     const originalRoutes = ["/properties/:path*", "/locations/:path*", "/journal/:path*", "/developments/:slug"];
     return [
-      { source: "/development", destination: "/developments", permanent: true },
+      { source: "/development", destination: "/portfolio", permanent: true },
+      { source: "/developments", destination: "/portfolio", permanent: true },
       ...originalRoutes.map(source => ({
         source,
         destination: `${reference}${source}`,
