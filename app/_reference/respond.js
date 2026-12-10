@@ -90,6 +90,35 @@ const siteStyles = `<style>
     .aria-footer-copyright { color: #e5edfb; }
   }
   @media (max-width: 809.98px) {
+    section[data-framer-name="Numbers"] {
+      padding-block: 40px !important;
+    }
+    section[data-framer-name="Numbers"] .framer-w0rs43 { gap: 22px !important; }
+    section[data-framer-name="Numbers"] :is(.framer-11cpqdn, .framer-d0rwo8) {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px !important;
+      align-items: stretch;
+    }
+    section[data-framer-name="Numbers"] [data-framer-name="Stat"] {
+      width: 100% !important;
+      height: auto !important;
+      min-width: 0;
+      gap: 6px !important;
+      padding: 14px 12px !important;
+      border: 1px solid #22427824;
+      border-radius: 10px;
+      background: #fff8;
+      --border-left-width: 0px !important;
+    }
+    section.framer-1w42apu[data-framer-name="Numbers"] [data-framer-name="Stat"] {
+      border-color: #ffffff35;
+      background: #ffffff0e;
+    }
+    section[data-framer-name="Numbers"] [data-framer-name="Stat"] > :not(:last-child) p {
+      --framer-font-size: clamp(28px, 9vw, 38px) !important;
+      font-variant-numeric: tabular-nums;
+    }
     nav.framer-1OyF8 { max-width: 100vw !important; }
     nav.framer-1OyF8[data-framer-name="Phone Open"] {
       position: fixed !important;
