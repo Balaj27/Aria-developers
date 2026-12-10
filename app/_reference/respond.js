@@ -89,7 +89,12 @@ const siteStyles = `<style>
     footer[data-framer-name="Footer"] [data-framer-name="Wordmark"] { display: none; }
     .aria-footer-copyright { color: #e5edfb; }
   }
+  section[data-framer-name="Hero"] .framer-1134wsl-container {
+    translate: clamp(-80px, -5vw, -24px) 0;
+  }
   @media (max-width: 809.98px) {
+    section[data-framer-name="Hero"] .framer-dyjhoa { bottom: -22px !important; }
+    section[data-framer-name="Hero"] .framer-1134wsl-container { translate: -14px 0; }
     .framer-1q3uelx .framer-1ne9234,
     .framer-1q3uelx .framer-j8vrso {
       width: 100% !important;
