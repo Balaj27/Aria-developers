@@ -90,6 +90,19 @@ const siteStyles = `<style>
     .aria-footer-copyright { color: #e5edfb; }
   }
   @media (max-width: 809.98px) {
+    .framer-1q3uelx .framer-1ne9234,
+    .framer-1q3uelx .framer-j8vrso {
+      width: 100% !important;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .framer-1q3uelx h1.framer-text {
+      --framer-font-size: clamp(27px, 7.8vw, 38px) !important;
+      --framer-line-height: 1.12em !important;
+      width: 100%;
+      white-space: normal !important;
+    }
+    .framer-1q3uelx h1.framer-text span { white-space: normal !important; }
     section[data-framer-name="Numbers"] {
       padding-block: 40px !important;
     }
@@ -145,7 +158,11 @@ const siteStyles = `<style>
       white-space: normal;
     }
   }
-  .framer-1oya3us:has(.aria-contact-group) { width: 100%; min-width: 0; }
+  section[data-framer-name="Contact Hero"] .framer-1oya3us {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0;
+  }
   .framer-1oya3us .aria-contact-group { width: 100%; }
   .aria-site-form .aria-form-heading {
     margin: 0;

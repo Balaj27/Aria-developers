@@ -73,7 +73,7 @@ export function featuredProperty() {
   return [
     node("style", { key: "portfolio-styles" }, css),
     node("div", { key: project.id, className: "framer-jz9btc aria-featured" },
-      node("img", { className: "aria-featured-photo", src: project.images[0], alt: project.title }),
+      node("img", { className: "aria-featured-photo", src: project.images[1], alt: "Pool and apartments at " + project.title }),
       node("div", { className: "framer-qroist", style: { background: "linear-gradient(90deg,#000c,transparent), linear-gradient(0deg,#0008,transparent)" } }),
       node("div", { className: "aria-featured-copy framer-ok3pm" },
         node("p", { className: "aria-featured-label" }, "Featured · " + labels[project.category]),
