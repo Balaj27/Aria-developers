@@ -1,9 +1,12 @@
 (() => {
-  // Let mobile menu links load a fresh page so the open Framer drawer state clears.
+  // Each local document carries its own responsive and component styles.
+  // Native navigation loads those styles and clears any open mobile drawer.
   document.addEventListener("click", event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target instanceof Element && event.target.closest("nav[data-framer-name='Phone Open'] a[href]");
-    if (!link || link.target === "_blank" || new URL(link.href).origin !== window.location.origin) return;
+    const link = event.target instanceof Element && event.target.closest("a[href]");
+    if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+    const url = new URL(link.href);
+    if (url.origin !== window.location.origin || !/^\/(?:about\/?|contact\/?|portfolio\/?|)$/.test(url.pathname)) return;
     event.stopImmediatePropagation();
   }, true);
 

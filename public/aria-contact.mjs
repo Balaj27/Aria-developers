@@ -24,14 +24,19 @@ export const leasingContact = `<div class="aria-contact-group">
 
 export const contactDirectory = `<div class="aria-contact-directory">${companyContact}${leasingContact}</div>`;
 
-export const officeMap = `<div class="aria-office-map">
+const officeMap = `<div class="aria-contact-map">
+  <h2>Visit in person</h2>
+  <div class="aria-office-map">
   <iframe title="Google Maps pin for Aria Developers, LLC in Stafford, Texas"
     src="${pinnedMap}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   <div class="aria-office-map-caption">
-    ${address}
+    <span>Stafford, Texas</span>
     <a class="aria-map-directions" href="${maps}" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
   </div>
+  </div>
 </div>`;
+
+export const contactOfficeDetails = companyContact + officeMap;
 
 const field = (label, input, layout = "framer-1bwsgoi") => `
   <label class="${layout}" data-border="true">
