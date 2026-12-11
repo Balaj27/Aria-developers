@@ -95,6 +95,14 @@ const siteStyles = `<style>
   @media (min-width: 1200px) {
     section[data-framer-name="Hero"] .framer-dyjhoa { top: 137px !important; }
   }
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    section[data-framer-name="Featured Property"] .framer-1wafl0b h2.framer-text {
+      --framer-font-size: 56px !important;
+    }
+    section[data-framer-name="Featured Property"] .framer-1wafl0b p.framer-text {
+      --framer-font-size: 60px !important;
+    }
+  }
   @media (max-width: 809.98px) {
     section[data-framer-name="Hero"] .framer-dyjhoa { bottom: -22px !important; }
     section[data-framer-name="Hero"] .framer-1134wsl-container { translate: -14px 0; }
