@@ -3,17 +3,18 @@ const street = "4732 Sugar Grove Blvd";
 const city = "Stafford, TX 77477";
 const office = "office@ariadevllc.com";
 const leasing = "neha.a@xagproperties.com";
-const maps = "https://maps.google.com/?cid=7519439790452243340";
+export const officeDirectionsUrl = "https://maps.google.com/?cid=7519439790452243340";
 const pinnedMap = "https://maps.google.com/maps?cid=7519439790452243340&amp;output=embed";
 
 const email = address => `<a href="mailto:${address}">${address}</a>`;
-const address = `<address><strong>${company}</strong><br>${street}<br>${city}</address>`;
+export const officeAddress = `<address><strong>${company}</strong><br>${street}<br>${city}</address>`;
+export const officeEmailLink = email(office);
 
 export const companyContact = `<div class="aria-contact-group">
   <p class="aria-contact-label">Company</p>
-  ${address}
+  ${officeAddress}
   <p class="aria-contact-label">Email</p>
-  ${email(office)}
+  ${officeEmailLink}
 </div>`;
 
 export const leasingContact = `<div class="aria-contact-group">
@@ -31,7 +32,7 @@ const officeMap = `<div class="aria-contact-map">
     src="${pinnedMap}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   <div class="aria-office-map-caption">
     <span>Stafford, Texas</span>
-    <a class="aria-map-directions" href="${maps}" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+    <a class="aria-map-directions" href="${officeDirectionsUrl}" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
   </div>
   </div>
 </div>`;
@@ -55,5 +56,5 @@ export const contactFormFields = `
   ${field("Tell us about the site *", '<textarea name="site" rows="3" placeholder="Share the location and any details about the site…" required></textarea>', "framer-165mlvg")}
   ${field("Upload file", '<input name="attachment" type="file">')}
   <button type="submit" class="aria-form-submit">
-    <span>Start a Conversation</span><span class="framer-1K87s framer-o4rgia" aria-hidden="true"></span>
+    <span>Submit your site</span><span class="framer-1K87s framer-o4rgia" aria-hidden="true"></span>
   </button>`;

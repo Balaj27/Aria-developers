@@ -36,30 +36,61 @@
   const reference = "https://caldren.framer.website";
   const originalRoutes = /^\/(?:properties|locations|journal)(?:\/|$)|^\/developments\/.+/;
 
-  // Use the original destinations for pages outside the four-page preview.
-  function openOriginal(event) {
+  function externalDestination(link) {
+    const url = new URL(link.getAttribute("href"), document.baseURI);
+    if (url.origin === window.location.origin) {
+      // These local paths redirect to the original reference site.
+      return originalRoutes.test(url.pathname) ? new URL(url.pathname + url.search + url.hash, reference) : null;
+    }
+    return url.protocol === "https:" || url.protocol === "http:" ? url : null;
+  }
+
+  function setNewTab(link) {
+    link.target = "_blank";
+    link.relList.remove("opener");
+    link.relList.add("noopener");
+  }
+
+  function openExternal(event) {
     if (event.type === "auxclick" && event.button !== 1) return;
     const link = event.target instanceof Element && event.target.closest("a[href], [data-nested-link][href]");
     if (!link) return;
-    const url = new URL(link.getAttribute("href"), window.location.href);
-    if (url.origin !== window.location.origin || !originalRoutes.test(url.pathname)) return;
-
-    event.stopImmediatePropagation();
-    if (link instanceof HTMLAnchorElement) return;
-
-    event.preventDefault();
-    const destination = reference + url.pathname + url.search + url.hash;
-    if (event.ctrlKey || event.metaKey || event.button === 1 || link.getAttribute("target") === "_blank") {
-      window.open(destination, "_blank", "noopener");
-    } else {
-      window.location.assign(destination);
+    const destination = externalDestination(link);
+    if (!destination) return;
+    if (link instanceof HTMLAnchorElement) {
+      if (event.type === "keydown") return; // The browser will dispatch a click for Enter.
+      setNewTab(link);
+      event.stopImmediatePropagation();
+      return;
     }
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    window.open(destination.href, "_blank", "noopener");
   }
 
-  document.addEventListener("click", openOriginal, true);
-  document.addEventListener("auxclick", openOriginal, true);
+  // Set the native link behavior before clicks, including links inserted by Framer.
+  function prepareExternalLinks(root) {
+    if (root instanceof HTMLAnchorElement && root.hasAttribute("href") && externalDestination(root)) setNewTab(root);
+    for (const link of root.querySelectorAll("a[href]")) {
+      if (externalDestination(link)) setNewTab(link);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    prepareExternalLinks(document);
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === "attributes") prepareExternalLinks(record.target);
+        for (const node of record.addedNodes) {
+          if (node instanceof Element) prepareExternalLinks(node);
+        }
+      }
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["href"] });
+  }, { once: true });
+
+  document.addEventListener("click", openExternal, true);
+  document.addEventListener("auxclick", openExternal, true);
   document.addEventListener("keydown", event => {
-    if (event.key === "Enter") openOriginal(event);
+    if (event.key === "Enter") openExternal(event);
   }, true);
 
   // Keep the reference's form controls and browser validation in the local preview.

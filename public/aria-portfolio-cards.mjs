@@ -61,7 +61,7 @@ export function portfolioCards() {
 }
 
 export function portfolioFilters() {
-  const filters = [["", "All  " + properties.length], ...Object.entries(labels)];
+  const filters = [["", "All"], ...Object.entries(labels)];
   return [node("div", { className: "aria-project-filters", role: "group", "aria-label": "Property type" },
     ...filters.map(([key, label]) => node("button", {
       key, type: "button", "aria-pressed": String(!key), "data-portfolio-filter": key,

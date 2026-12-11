@@ -66,14 +66,37 @@ const siteStyles = `<style>
     color: #fff;
     font: 400 15px/1.5 Geist, Arial, sans-serif;
   }
-  .aria-footer-mark { justify-self: start; }
-  .aria-footer-mark img { display: block; object-fit: contain; }
-  .aria-footer-links { display: grid; align-content: start; justify-items: start; gap: 10px; }
-  .aria-footer-links p { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+  .aria-footer-office, .aria-footer-links, .aria-footer-contact {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    justify-items: start;
+    gap: 10px;
+  }
+  .aria-footer-office address { font-style: normal; }
+  .aria-footer-label, .aria-footer-contact .aria-contact-label {
+    margin: 0;
+    color: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .aria-footer-directions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    color: inherit;
+    font-size: 13px;
+    text-underline-offset: .2em;
+  }
   .aria-footer-links a { color: inherit; text-decoration: none; }
   .aria-footer-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
-  .aria-footer-contact { min-width: 0; }
-  .aria-footer-copyright { margin: 0; color: #172440; font: 400 12px/1.5 Geist, Arial, sans-serif; }
+  .aria-footer-contact { gap: 16px; }
+  footer .framer-s7ufot:has(.aria-footer-housing) { gap: 12px 28px; align-items: flex-start; }
+  .aria-footer-copyright, .aria-footer-housing { margin: 0; color: #172440; font: 400 12px/1.5 Geist, Arial, sans-serif; }
+  .aria-footer-housing { max-width: 70ch; }
   @media (max-width: 600px) {
     .framer-8RQ7x footer[data-framer-name="Footer"] {
       padding: 36px 20px 24px;
@@ -81,13 +104,14 @@ const siteStyles = `<style>
     }
     footer .framer-ae9t6x { gap: 28px !important; }
     .aria-footer-grid { grid-template-columns: minmax(76px, .65fr) minmax(0, 1.6fr); gap: 20px 16px; }
-    .aria-footer-mark { grid-column: 1 / -1; }
-    .aria-footer-mark img { width: 44px; height: 44px; }
+    .aria-footer-office { grid-column: 1 / -1; }
     .aria-footer-links { gap: 9px; }
     .aria-footer-contact .aria-contact-group { font-size: 13px; }
-    .aria-footer-contact .aria-contact-label { font-size: 10px; }
-    footer[data-framer-name="Footer"] [data-framer-name="Wordmark"] { display: none; }
-    .aria-footer-copyright { color: #e5edfb; }
+    .aria-footer-label, .aria-footer-contact .aria-contact-label { font-size: 10px; }
+    .framer-8RQ7x footer [data-framer-name="Wordmark"] {
+      background-image: url("/aria-developers-logo.png") !important;
+    }
+    .aria-footer-copyright, .aria-footer-housing { color: #e5edfb; }
   }
   section[data-framer-name="Hero"] .framer-1134wsl-container {
     translate: clamp(-80px, -5vw, -24px) 0;
