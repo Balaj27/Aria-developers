@@ -92,6 +92,60 @@ const siteStyles = `<style>
   section[data-framer-name="Hero"] .framer-1134wsl-container {
     translate: clamp(-80px, -5vw, -24px) 0;
   }
+  .aria-home-projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    font-family: Geist, Arial, sans-serif;
+  }
+  .aria-home-project {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    min-width: 0;
+    color: #fff;
+    text-decoration: none;
+  }
+  .aria-home-project-media {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+  .aria-home-project-media::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    background: var(--project-photo) center / cover no-repeat;
+    filter: blur(12px);
+    z-index: -1;
+  }
+  .aria-home-project-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .aria-home-project-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    border-radius: 100px;
+    background: #fff;
+    color: #171717;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .aria-home-project h3, .aria-home-project p { margin: 0; }
+  .aria-home-project-copy { display: grid; gap: 5px; min-width: 0; }
+  .aria-home-project h3 { font-size: clamp(22px, 2.2vw, 32px); font-weight: 400; line-height: 1.15; }
+  .aria-home-project p { font-size: 14px; line-height: 1.5; }
+  .aria-home-project-address { color: #d6e1f4; }
+  .aria-home-project:hover h3 { text-decoration: underline; text-underline-offset: .16em; }
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .aria-home-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (min-width: 1200px) {
     section[data-framer-name="Hero"] .framer-dyjhoa { top: 137px !important; }
   }
@@ -104,6 +158,7 @@ const siteStyles = `<style>
     }
   }
   @media (max-width: 809.98px) {
+    .aria-home-projects { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     section[data-framer-name="Hero"] .framer-dyjhoa { bottom: -22px !important; }
     section[data-framer-name="Hero"] .framer-1134wsl-container { translate: -14px 0; }
     .framer-1q3uelx .framer-1ne9234,
