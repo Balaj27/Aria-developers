@@ -92,6 +92,9 @@ const siteStyles = `<style>
   section[data-framer-name="Hero"] .framer-1134wsl-container {
     translate: clamp(-80px, -5vw, -24px) 0;
   }
+  @media (min-width: 1200px) {
+    section[data-framer-name="Hero"] .framer-dyjhoa { top: 137px !important; }
+  }
   @media (max-width: 809.98px) {
     section[data-framer-name="Hero"] .framer-dyjhoa { bottom: -22px !important; }
     section[data-framer-name="Hero"] .framer-1134wsl-container { translate: -14px 0; }
