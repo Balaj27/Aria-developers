@@ -31,7 +31,6 @@ const officeMap = `<div class="aria-contact-map">
   <iframe title="Google Maps pin for Aria Developers, LLC in Stafford, Texas"
     src="${pinnedMap}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   <div class="aria-office-map-caption">
-    <span>Stafford, Texas</span>
     <a class="aria-map-directions" href="${officeDirectionsUrl}" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
   </div>
   </div>
