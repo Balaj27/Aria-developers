@@ -18,7 +18,7 @@ export const companyContact = `<div class="aria-contact-group">
 
 export const leasingContact = `<div class="aria-contact-group">
   <p class="aria-contact-label">Acquisitions &amp; Leasing</p>
-  <p><strong>Neha Abassi</strong>, VP, Sales &amp; Leasing</p>
+  <p><strong>Neha Abassi</strong>, Managing Partner, XAG Properties</p>
   ${email(leasing)}
 </div>`;
 
