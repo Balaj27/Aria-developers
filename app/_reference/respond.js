@@ -32,15 +32,6 @@ const siteStyles = `<style>
     background: url("/aria-developers-icon.png") center / contain no-repeat !important;
   }
 
-  .framer-8RQ7x [data-framer-name="Wordmark"] {
-    mask: none !important;
-    background: url("/aria-developers-logo-dark.png") center / contain no-repeat !important;
-    aspect-ratio: 2080 / 525 !important;
-    align-self: center;
-    width: min(100%, 480px) !important;
-    height: auto !important;
-  }
-
   .aria-contact-directory, .aria-contact-group {
     display: grid;
     gap: 6px;
@@ -108,9 +99,6 @@ const siteStyles = `<style>
     .aria-footer-links { gap: 9px; }
     .aria-footer-contact .aria-contact-group { font-size: 13px; }
     .aria-footer-label, .aria-footer-contact .aria-contact-label { font-size: 10px; }
-    .framer-8RQ7x footer [data-framer-name="Wordmark"] {
-      background-image: url("/aria-developers-logo.png") !important;
-    }
     .aria-footer-copyright, .aria-footer-housing { color: #e5edfb; }
   }
   section[data-framer-name="Hero"] .framer-1134wsl-container {
@@ -175,9 +163,6 @@ const siteStyles = `<style>
   }
   @media (min-width: 810px) and (max-width: 1199.98px) {
     section[data-framer-name="Featured Property"] .framer-1wafl0b h2.framer-text {
-      --framer-font-size: 56px !important;
-    }
-    section[data-framer-name="Featured Property"] .framer-1wafl0b p.framer-text {
       --framer-font-size: 60px !important;
     }
   }
@@ -248,7 +233,7 @@ const siteStyles = `<style>
     nav.framer-1OyF8 .framer-1xmnlnl a[data-framer-name="Portfolio"] .framer-1pdtxiu { display: none; }
     section[data-framer-name="Featured Property"] .framer-1v0s5ov,
     section[data-framer-name="Featured Property"] .framer-1wafl0b { width: 100% !important; min-width: 0; }
-    section[data-framer-name="Featured Property"] .framer-1wafl0b :is(h2, p).framer-text {
+    section[data-framer-name="Featured Property"] .framer-1wafl0b h2.framer-text {
       --framer-font-size: clamp(30px, 9vw, 48px) !important;
       white-space: normal;
     }

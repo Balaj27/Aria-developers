@@ -13,6 +13,7 @@ export const footerTop = `
       <a href="/portfolio">Portfolio</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+      <a href="https://www.linkedin.com/company/aria-developers-llc/">LinkedIn</a>
     </div>
     <div class="aria-footer-contact">
       <div class="aria-contact-group">
