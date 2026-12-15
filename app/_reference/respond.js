@@ -10,8 +10,6 @@ const documents = {
 
 // Apply these rules before the Framer runtime hydrates the desktop and mobile menus.
 const siteStyles = `<style>
-  #__framer-badge-container,
-  [data-framer-name="Use this template - badge (delete to remove)"],
   nav.framer-1OyF8 :is(
     [data-framer-name="Properties Trigger"],
     [data-framer-name="Properties"],
