@@ -102,6 +102,16 @@ const siteStyles = `<style>
   section[data-framer-name="Hero"] .framer-1134wsl-container {
     translate: clamp(-80px, -5vw, -24px) 0;
   }
+  .framer-JD6SL .framer-11ulaub .framer-8dotqa {
+    gap: 12px;
+  }
+  .aria-about-intro {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--token-941db1f7-f072-45a1-b1e3-147eed72640c);
+    font: 400 16px/1.55 Geist, Arial, sans-serif;
+    text-align: center;
+  }
   .aria-home-projects {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -165,6 +175,9 @@ const siteStyles = `<style>
     }
   }
   @media (max-width: 809.98px) {
+    .framer-a53l8 .framer-195o6rr h1.framer-text {
+      --framer-font-size: min(31px, 6.6vw) !important;
+    }
     .aria-home-projects { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     section[data-framer-name="Hero"] .framer-dyjhoa { bottom: -22px !important; }
     section[data-framer-name="Hero"] .framer-1134wsl-container { translate: -14px 0; }

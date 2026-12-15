@@ -26,7 +26,7 @@ export const leasingContact = `<div class="aria-contact-group">
 export const contactDirectory = `<div class="aria-contact-directory">${companyContact}${leasingContact}</div>`;
 
 const officeMap = `<div class="aria-contact-map">
-  <h2>Visit in person</h2>
+  <h2>Our Office</h2>
   <div class="aria-office-map">
   <iframe title="Google Maps pin for Aria Developers, LLC in Stafford, Texas"
     src="${pinnedMap}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
