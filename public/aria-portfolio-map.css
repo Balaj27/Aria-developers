@@ -1,0 +1,124 @@
+.framer-19biP section.aria-portfolio-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 84px);
+  max-width: 1440px;
+}
+
+.framer-19biP .aria-portfolio-hero .framer-49ocgh {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.aria-portfolio-hero :is(.framer-1ne9234, .framer-j472vw) {
+  max-width: 100%;
+}
+
+.aria-portfolio-map {
+  width: 94%;
+  max-width: 500px;
+  justify-self: center;
+  border-radius: 20px;
+  background: #12243a;
+  box-shadow: 0 0 0 1px #344c65;
+  color: #f0f6ff;
+  font: 400 15px/1.45 Geist, Arial, sans-serif;
+}
+
+.aria-map-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: inherit;
+  background: #12243a url("/aria-portfolio-map.png") center / 100% 100% no-repeat;
+}
+
+.aria-map-canvas [hidden] { display: none; }
+
+.aria-map-place {
+  position: absolute;
+  transform: translate(-50%, -40%);
+  color: #e5efff;
+  font-size: clamp(9px, 1.15vw, 14px);
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #091326, 0 1px 4px #091326;
+  pointer-events: none;
+}
+
+.aria-map-leader {
+  position: absolute;
+  height: 1px;
+  background: #8ed6df;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.aria-map-leader::before {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8ed6df;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+.aria-map-pin {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: clamp(24px, 7.6%, 38px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.aria-map-pin::before {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #12243a;
+  border-radius: 50%;
+  background: #68e0e2;
+  box-shadow: 0 0 0 1px #68e0e2, 0 2px 6px #071326;
+  content: "";
+}
+
+.aria-map-pin:is(:hover, :focus-visible)::before {
+  background: #f0f6ff;
+  box-shadow: 0 0 0 2px #f0f6ff, 0 0 0 6px #9bdfe654;
+}
+
+.aria-portfolio-map a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.aria-map-credit {
+  position: absolute;
+  bottom: 2%;
+  left: 3%;
+  right: 3%;
+  width: fit-content;
+  max-width: 94%;
+  margin: 0;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #0a1729;
+  color: #d2dfef;
+  font-size: clamp(8px, 1vw, 11px);
+}
+
+.aria-map-credit a { color: inherit; }
+
+@media (max-width: 740px) {
+  .framer-19biP section.aria-portfolio-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

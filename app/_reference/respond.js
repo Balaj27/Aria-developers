@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { portfolioFilters, portfolioMap, renderPortfolioHtml } from "../../public/aria-portfolio-cards.mjs";
 
 const documents = {
   home: "home.html",
@@ -376,7 +377,12 @@ const siteStyles = `<style>
 </style>`;
 
 export async function serveReference(page) {
-  const html = await readFile(join(process.cwd(), "app", "_reference", documents[page]), "utf8");
+  let html = await readFile(join(process.cwd(), "app", "_reference", documents[page]), "utf8");
+  if (page === "portfolio") {
+    html = html
+      .replace("<!-- aria-portfolio-map -->", () => renderPortfolioHtml(portfolioMap()))
+      .replace("<!-- aria-portfolio-filters -->", () => renderPortfolioHtml(portfolioFilters()));
+  }
   return new Response(html.replace("</head>", () => `${siteStyles}</head>`), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",

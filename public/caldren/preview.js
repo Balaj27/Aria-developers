@@ -18,8 +18,8 @@
       for (const button of filter.parentElement.querySelectorAll("[data-portfolio-filter]")) {
         button.setAttribute("aria-pressed", String(button === filter));
       }
-      for (const card of document.querySelectorAll(".aria-project[data-category]")) {
-        card.hidden = Boolean(category && card.dataset.category !== category);
+      for (const item of document.querySelectorAll(".aria-project[data-category], .aria-map-canvas [data-category]")) {
+        item.hidden = Boolean(category && item.dataset.category !== category);
       }
       return;
     }
