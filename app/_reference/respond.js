@@ -1,5 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { siteCriteria, contactFormFields } from "../../public/aria-contact.mjs";
+import { footerTop, footerBottom } from "../../public/aria-footer.mjs";
 import { portfolioFilters, portfolioMap, renderPortfolioHtml } from "../../public/aria-portfolio-cards.mjs";
 
 const documents = {
@@ -11,6 +13,32 @@ const documents = {
 
 // Apply these rules before the Framer runtime hydrates the desktop and mobile menus.
 const siteStyles = `<style>
+  @media (min-width: 1025px) {
+    .framer-a53l8 :is([data-framer-name="Intro"].framer-1g7w5pq, .framer-6vm1re) { display: none !important; }
+  }
+  #submit-a-site { scroll-margin-top: 110px; }
+  .aria-criteria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 18px;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 850px;
+    list-style: none;
+    font: 400 14px/1.5 Geist, Arial, sans-serif;
+    color: #253750;
+  }
+  .aria-criteria li { display: flex; gap: 8px; text-align: left; }
+  .aria-criteria li::before { content: "•"; color: #527798; }
+  .aria-requirements .aria-criteria { color: var(--token-9d7cb6e0-6f44-432b-a34f-9e28030ebd9d, #fff); }
+  .aria-requirements li::before { color: currentColor; }
+  .aria-site-form .aria-criteria { display: grid; justify-content: start; margin: 0; }
+  @media (max-width: 680px) {
+    .aria-criteria { display: grid; justify-content: start; }
+  }
+  .aria-footer-housing { display: flex; align-items: center; gap: 12px; }
+  .aria-eho { border: 1px solid; border-radius: 4px; padding: 5px; font-weight: 600; letter-spacing: .06em; }
   nav.framer-1OyF8 :is(
     [data-framer-name="Properties Trigger"],
     [data-framer-name="Properties"],
@@ -106,6 +134,7 @@ const siteStyles = `<style>
   .framer-JD6SL .framer-11ulaub .framer-8dotqa {
     gap: 12px;
   }
+  .framer-1rbde0e img { object-position: 50% 32% !important; }
   .aria-about-intro {
     max-width: 62ch;
     margin: 0;
@@ -327,6 +356,10 @@ const siteStyles = `<style>
     font: inherit;
     cursor: pointer;
   }
+  .aria-site-form .aria-form-status { margin: 0; font: 500 15px/1.5 Geist, Arial, sans-serif; color: #13583d; }
+  .aria-site-form .aria-form-status:empty { display: none; }
+  .aria-site-form .aria-form-status[data-error] { color: #982a20; }
+  .aria-site-form .aria-form-submit:disabled { opacity: .7; cursor: wait; }
   .aria-site-form .aria-form-submit {
     display: flex;
     align-items: center;
@@ -378,6 +411,10 @@ const siteStyles = `<style>
 
 export async function serveReference(page) {
   let html = await readFile(join(process.cwd(), "app", "_reference", documents[page]), "utf8");
+  html = html.replace("<!-- criteria -->", () => siteCriteria)
+    .replace("<!-- contact form -->", () => contactFormFields)
+    .replace("<!-- footer top -->", () => footerTop)
+    .replace("<!-- footer bottom -->", () => footerBottom);
   if (page === "portfolio") {
     html = html
       .replace("<!-- aria-portfolio-map -->", () => renderPortfolioHtml(portfolioMap()))

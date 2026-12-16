@@ -91,12 +91,12 @@ function projectMarkers(projects) {
       style: { ...mapStyle(origin), width: distance.toFixed(3) + "%",
         transform: "rotate(" + Math.atan2(y, x) + "rad)" },
     });
-    const marker = node("a", {
+    const marker = node("button", {
+      type: "button", "aria-pressed": "false", "aria-controls": "map-property",
       key: id, className: "aria-map-pin", style: mapStyle(pin),
       "data-portfolio-marker": id, "data-category": category,
-      "aria-label": "Open " + title + " in Google Maps", title,
-      href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address),
-      target: "_blank", rel: "noopener",
+      "aria-label": title + ", " + labels[category] + ", " + address,
+      title, "data-address": address,
     });
     return distance > 0 ? [leader, marker] : [marker];
   });
@@ -117,6 +117,10 @@ export function portfolioMap() {
       node("p", { className: "aria-map-credit" }, "Approximate locations · ",
         node("a", { href: "https://tigerweb.geo.census.gov/tigerweb/" }, "U.S. Census map data"), " · ",
         node("a", { href: "https://www.openstreetmap.org/copyright" }, "© OpenStreetMap contributors"))),
+    node("div", { className: "aria-map-legend" },
+      ...["multifamily", "retail", "office"].map(category =>
+        node("span", { "data-category": category }, labels[category]))),
+    node("div", { id: "map-property", role: "status", "aria-atomic": "true" }),
   ];
 }
 

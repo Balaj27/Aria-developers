@@ -70,6 +70,10 @@
 }
 
 .aria-map-pin {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
   position: absolute;
   z-index: 1;
   display: grid;
@@ -85,13 +89,40 @@
   height: 13px;
   border: 2px solid #12243a;
   border-radius: 50%;
-  background: #68e0e2;
-  box-shadow: 0 0 0 1px #68e0e2, 0 2px 6px #071326;
+  background: var(--pin);
+  box-shadow: 0 0 0 1px var(--pin), 0 2px 6px #071326;
   content: "";
 }
 
-.aria-map-pin:is(:hover, :focus-visible)::before {
-  background: #f0f6ff;
+.aria-portfolio-map [data-category="multifamily"] { --pin: #68e0e2; }
+.aria-portfolio-map [data-category="retail"] { --pin: #ffc15c; }
+.aria-portfolio-map [data-category="office"] { --pin: #eb9eff; }
+.aria-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  padding: 12px 6px;
+  font-size: 13px;
+}
+.aria-map-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--pin);
+}
+#map-property:not(:empty) {
+  display: grid;
+  gap: 3px;
+  border-top: 1px solid #344c65;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+#map-property a { color: inherit; text-underline-offset: 3px; }
+.aria-map-pin:is(:hover, :focus-visible, [aria-pressed="true"])::before {
   box-shadow: 0 0 0 2px #f0f6ff, 0 0 0 6px #9bdfe654;
 }
 
@@ -102,11 +133,10 @@
 
 .aria-map-credit {
   position: absolute;
-  bottom: 2%;
-  left: 3%;
-  right: 3%;
+  top: 2%;
+  right: 2%;
   width: fit-content;
-  max-width: 94%;
+  max-width: 45%;
   margin: 0;
   padding: 2px 5px;
   border-radius: 3px;

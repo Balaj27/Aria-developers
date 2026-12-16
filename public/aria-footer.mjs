@@ -13,6 +13,7 @@ export const footerTop = `
       <a href="/portfolio">Portfolio</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+      <a href="/contact#submit-a-site">Submit a Site</a>
       <a href="https://www.linkedin.com/company/aria-developers-llc/">LinkedIn</a>
     </div>
     <div class="aria-footer-contact">
@@ -25,4 +26,4 @@ export const footerTop = `
   </div>`;
 
 export const footerBottom = `<p class="aria-footer-copyright">© 2026 Aria Developers, LLC</p>
-  <p class="aria-footer-housing">Equal Housing Opportunity. We do not discriminate on the basis of race, color, religion, sex, national origin, disability, familial status, or any other protected class.</p>`;
+  <p class="aria-footer-housing"><span class="aria-eho" aria-hidden="true">EHO</span>Equal Housing Opportunity. We do not discriminate on the basis of race, color, religion, sex, national origin, disability, familial status, or any other protected class.</p>`;

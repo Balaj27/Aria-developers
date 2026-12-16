@@ -7,14 +7,31 @@
     if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
     const url = new URL(link.href);
     if (url.origin !== window.location.origin || !/^\/(?:about\/?|contact\/?|portfolio\/?|)$/.test(url.pathname)) return;
+    // Let the drawer close itself when a fragment link stays on this page.
+    if (url.pathname === location.pathname && link.closest('[data-framer-name="Drawer"]')) return;
     event.stopImmediatePropagation();
   }, true);
 
   document.addEventListener("click", event => {
     if (!(event.target instanceof Element)) return;
+    const marker = event.target.closest("[data-portfolio-marker]");
+    if (marker) {
+      const map = marker.closest(".aria-portfolio-map");
+      map.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
+      marker.setAttribute("aria-pressed", "true");
+      const title = document.createElement("strong");
+      title.textContent = marker.title;
+      const address = document.createElement("a");
+      address.textContent = marker.dataset.address;
+      address.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address.textContent);
+      map.querySelector("#map-property").replaceChildren(title, address);
+      return;
+    }
     const filter = event.target.closest("[data-portfolio-filter]");
     if (filter) {
       const category = filter.dataset.portfolioFilter;
+      document.querySelector("#map-property")?.replaceChildren();
+      document.querySelector('.aria-map-pin[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
       for (const button of filter.parentElement.querySelectorAll("[data-portfolio-filter]")) {
         button.setAttribute("aria-pressed", String(button === filter));
       }
@@ -33,15 +50,9 @@
     }
   }, true);
 
-  const reference = "https://caldren.framer.website";
-  const originalRoutes = /^\/(?:properties|locations|journal)(?:\/|$)|^\/developments\/.+/;
-
   function externalDestination(link) {
     const url = new URL(link.getAttribute("href"), document.baseURI);
-    if (url.origin === window.location.origin) {
-      // These local paths redirect to the original reference site.
-      return originalRoutes.test(url.pathname) ? new URL(url.pathname + url.search + url.hash, reference) : null;
-    }
+    if (url.origin === window.location.origin) return null;
     return url.protocol === "https:" || url.protocol === "http:" ? url : null;
   }
 
@@ -93,13 +104,57 @@
     if (event.key === "Enter") openExternal(event);
   }, true);
 
-  // Keep the reference's form controls and browser validation in the local preview.
+  function showStatus(form, message, error = false) {
+    const status = form.querySelector(".aria-form-status");
+    status.toggleAttribute("data-error", error);
+    status.textContent = message;
+  }
+
+  document.addEventListener("invalid", event => {
+    const form = event.target.form;
+    if (form?.matches(".aria-site-form")) {
+      showStatus(form, "Please check the highlighted fields and complete all required details.", true);
+    }
+  }, true);
+
+  async function submitSite(form) {
+    const button = form.querySelector(".aria-form-submit");
+    if (button.disabled) return;
+    const data = new FormData(form);
+    if (data.get("attachment")?.size > 4000000) {
+      showStatus(form, "Please choose a file no larger than 4 MB.", true);
+      return;
+    }
+    button.disabled = true;
+    button.firstElementChild.textContent = "Submitting…";
+    showStatus(form, "");
+    try {
+      const response = await fetch("/api/contact", { method: "POST", body: data });
+      const result = await response.json();
+      if (!response.ok || !result.sent) {
+        showStatus(form, result.error || "We couldn't send your site. Please try again.", true);
+        return;
+      }
+      form.reset();
+      showStatus(form, "Thank you. Your site has been submitted for review.");
+    } catch {
+      showStatus(form, "We couldn't confirm submission. Please check your connection and try again.", true);
+    } finally {
+      button.disabled = false;
+      button.firstElementChild.textContent = "Submit a Site";
+    }
+  }
+
   document.addEventListener("submit", event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (form.matches(".aria-site-form")) {
+      submitSite(form);
+      return;
+    }
     const name = form.getAttribute("data-framer-name");
     const message = name === "Subscribe Form"
       ? "Preview only. This address was not subscribed."

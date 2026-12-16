@@ -1,18 +1,27 @@
-const reference = "https://caldren.framer.website";
-
 export default {
+  // Handle both legacy URL forms directly, without Next's initial 308.
+  skipTrailingSlashRedirect: true,
   outputFileTracingIncludes: {
     "/caldren/cms/**/*": ["./app/_reference/cms/**/*"],
   },
   async redirects() {
-    const originalRoutes = ["/properties/:path*", "/locations/:path*", "/journal/:path*", "/developments/:slug"];
+    const legacy = {
+      "/submit-a-property": "/contact#submit-a-site",
+      "/privacy-policy": "/contact",
+      "/property-type/:type(multifamily|retail|office)": "/portfolio",
+      "/sample-page": "/",
+      "/hello-world": "/",
+      "/category/uncategorized": "/",
+      "/author/aryadevelopers": "/",
+      "/development": "/portfolio",
+      "/developments/:path*": "/portfolio",
+    };
     return [
-      { source: "/development", destination: "/portfolio", permanent: true },
-      { source: "/developments", destination: "/portfolio", permanent: true },
-      ...originalRoutes.map(source => ({
-        source,
-        destination: `${reference}${source}`,
-        permanent: false,
+      ...Object.entries(legacy).map(([source, destination]) => ({
+        source, destination, statusCode: 301,
+      })),
+      ...["/contact", "/portfolio", "/about"].map(destination => ({
+        source: destination + "/", destination, statusCode: 301,
       })),
     ];
   },

@@ -44,8 +44,17 @@ const field = (label, input, layout = "framer-1bwsgoi") => `
     ${input}
   </label>`;
 
+export const siteCriteria = `<ul class="aria-criteria" aria-label="What Aria is looking for">
+  <li>Retail-appropriate sites</li>
+  <li>1–10 acres (pad sites considered)</li>
+  <li>Greater Houston, outside the inner loop</li>
+  <li>Shovel-ready preferred</li>
+  <li>Open to value-add retail and shopping centers</li>
+</ul>`;
+
 export const contactFormFields = `
-  <h2 class="aria-form-heading">Submit a Property</h2>
+  <h2 class="aria-form-heading" id="submit-a-site" tabindex="-1">Submit a Site</h2>
+  ${siteCriteria}
   ${field("Name *", '<input name="name" type="text" autocomplete="name" placeholder="Your full name" required>')}
   ${field("Company", '<input name="company" type="text" autocomplete="organization" placeholder="Company name">')}
   <div class="framer-1x314i7">
@@ -53,7 +62,8 @@ export const contactFormFields = `
     ${field("Phone *", '<input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required>', "framer-cr450n")}
   </div>
   ${field("Tell us about the site *", '<textarea name="site" rows="3" placeholder="Share the location and any details about the site…" required></textarea>', "framer-165mlvg")}
-  ${field("Upload file", '<input name="attachment" type="file">')}
+  ${field("Optional PDF, JPG or PNG · 4 MB max", '<input name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png">')}
+  <p class="aria-form-status" role="status" aria-live="polite"></p>
   <button type="submit" class="aria-form-submit">
-    <span>Submit your site</span><span class="framer-1K87s framer-o4rgia" aria-hidden="true"></span>
+    <span>Submit a Site</span><span class="framer-1K87s framer-o4rgia" aria-hidden="true"></span>
   </button>`;
