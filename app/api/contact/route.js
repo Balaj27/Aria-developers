@@ -49,9 +49,31 @@ export async function POST(request) {
       text: ["Name: " + name, "Company: " + company, "Email: " + email, "Phone: " + phone, "", site].join("\n"),
       attachments,
     });
-    return result.accepted.length ? Response.json({ sent: true }) : unavailable();
+    if (!result.accepted.length) return unavailable();
   } catch (err) {
     console.error("Contact delivery failed", err.code, err.responseCode);
     return unavailable();
   }
+
+  // The team already has the submission. A failed receipt shouldn't prompt a duplicate.
+  try {
+    await mail.sendMail({
+      from: { name: "Aria Developers", address: SMTP_USER },
+      to: { address: email },
+      replyTo: CONTACT_TO,
+      subject: "We received your site submission | Aria Developers",
+      headers: { "Auto-Submitted": "auto-replied" },
+      text: `Hello,
+
+Thank you for submitting your site to Aria Developers. Our acquisitions team will review the details and get in touch with you shortly.
+
+If you have any questions or additional information to share, just reply to this email.
+
+Best regards,
+The Aria Developers Team`,
+    });
+  } catch (err) {
+    console.error("Site confirmation failed", err.code, err.responseCode);
+  }
+  return Response.json({ sent: true });
 }
