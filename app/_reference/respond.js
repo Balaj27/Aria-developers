@@ -17,6 +17,11 @@ const siteStyles = `<style>
     .framer-a53l8 :is([data-framer-name="Intro"].framer-1g7w5pq, .framer-6vm1re) { display: none !important; }
   }
   #submit-a-site { scroll-margin-top: 110px; }
+  #submit-a-site:focus { outline: none; }
+  html[data-form-keyboard] #submit-a-site:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
   .aria-criteria {
     display: flex;
     flex-wrap: wrap;

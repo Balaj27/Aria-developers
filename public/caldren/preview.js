@@ -1,4 +1,26 @@
 (() => {
+  // Browsers can treat any incoming fragment as keyboard focus. Only opt in
+  // to the heading ring for keyboard or assistive activation of a form link.
+  const formTarget = "/contact#submit-a-site";
+  const keyboardKey = "aria:form-keyboard";
+  const root = document.documentElement;
+  try {
+    const activated = sessionStorage.getItem(keyboardKey);
+    sessionStorage.removeItem(keyboardKey);
+    if (activated && location.pathname + location.hash === formTarget) {
+      root.dataset.formKeyboard = "";
+    }
+  } catch { /* Same-page keyboard navigation still works without storage. */ }
+  let keyboardActivation = false;
+  document.addEventListener("pointerdown", () => {
+    keyboardActivation = false;
+    delete root.dataset.formKeyboard;
+  }, true);
+  document.addEventListener("keydown", event => {
+    keyboardActivation = event.key === "Enter";
+    if (event.target.id === "submit-a-site") root.dataset.formKeyboard = "";
+  }, true);
+
   // Each local document carries its own responsive and component styles.
   // Native navigation loads those styles and clears any open mobile drawer.
   document.addEventListener("click", event => {
@@ -7,6 +29,15 @@
     if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
     const url = new URL(link.href);
     if (url.origin !== window.location.origin || !/^\/(?:about\/?|contact\/?|portfolio\/?|)$/.test(url.pathname)) return;
+    if (url.pathname + url.hash === formTarget) {
+      const keyboard = keyboardActivation || event.detail === 0;
+      root.toggleAttribute("data-form-keyboard", keyboard);
+      if (keyboard && url.pathname !== location.pathname) {
+        try {
+          sessionStorage.setItem(keyboardKey, "1");
+        } catch { /* Storage is optional. */ }
+      }
+    }
     // Let the drawer close itself when a fragment link stays on this page.
     if (url.pathname === location.pathname && link.closest('[data-framer-name="Drawer"]')) return;
     event.stopImmediatePropagation();
